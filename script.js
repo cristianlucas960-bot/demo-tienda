@@ -1,11 +1,12 @@
 let carrito = [];
 
 const productosEjemplo = [
-    { id: 1, nombre: "Jean Roto Denim Clásico", categoria: "jeans", precio: 24999, precioViejo: 35700, promo: "30% OFF", stock: "disponible", imagen: "https://unsplash.com" },
-    { id: 2, nombre: "Remera Básica Bordo", categoria: "remeras", precio: 9999, precioViejo: 14500, promo: "30% OFF", stock: "disponible", imagen: "https://unsplash.com" },
-    { id: 3, nombre: "Bermuda Denim Slim", categoria: "bermudas", precio: 18499, precioViejo: 26400, promo: "30% OFF", stock: "disponible", imagen: "https://unsplash.com" },
-    { id: 4, nombre: "Polo Pique Clásico", categoria: "camisas", precio: 14999, precioViejo: "", promo: "NUEVO", stock: "disponible", imagen: "https://unsplash.com" }
+    { id: 1, nombre: "Jean Roto Denim Clásico", categoria: "jeans", precio: 24999, precioViejo: 35700, promo: "30% OFF", stock: "disponible", imagen: "pantalon.jpg" },
+    { id: 2, nombre: "Remera Básica Bordo", categoria: "remeras", precio: 9999, precioViejo: 14500, promo: "30% OFF", stock: "disponible", imagen: "remera.jpg" },
+    { id: 3, nombre: "Bermuda Denim Slim", categoria: "bermudas", precio: 18499, precioViejo: 26400, promo: "30% OFF", stock: "disponible", imagen: "river.jpg" },
+    { id: 4, nombre: "Polo Pique Clásico", categoria: "camisas", precio: 14999, precioViejo: "", promo: "NUEVO", stock: "disponible", imagen: "campera.jpg" }
 ];
+
 
 const svgCarritoBoton = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>`;
 
