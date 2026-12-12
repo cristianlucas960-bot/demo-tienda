@@ -4,965 +4,231 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zulegio Fashion | Indumentaria Masculina</title>
-
-    <!-- Fuentes y Iconos -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        :root {
-            --bg-dark: #362314;
-            --bg-darker: #2a1b10;
-            --bg-card: #1f140c;
-            --bg-card-info: #2d1d11;
-            --gold: #cda252;
-            --gold-hover: #b58e43;
-            --red-sale: #da291c;
-            --text-light: #ffffff;
-            --text-muted: #a0a0a0;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            overflow-x: hidden;
-        }
-
-        a { text-decoration: none; color: inherit; }
-        ul { list-style: none; }
-
-        /* ===== BARRA SUPERIOR ===== */
-        .top-bar {
-            background-color: var(--bg-darker);
-            font-size: 0.75rem;
-            padding: 8px 5%;
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-
-        /* ===== HEADER / NAVBAR ===== */
-        .main-header {
-            background-color: var(--bg-dark);
-            padding: 15px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid var(--gold);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            font-weight: 600;
-            color: var(--gold);
-            letter-spacing: 2px;
-            line-height: 1;
-            text-align: center;
-        }
-        .logo-sub {
-            font-size: 0.55rem;
-            letter-spacing: 4px;
-            color: var(--gold);
-            text-transform: uppercase;
-            display: block;
-            margin-top: 5px;
-        }
-
-        .main-nav {
-            display: flex;
-            gap: 25px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .main-nav a { transition: color 0.3s; }
-        .main-nav a:hover { color: var(--gold); }
-
-        .header-icons {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            font-size: 1.1rem;
-        }
-
-        .header-icons i { cursor: pointer; transition: color 0.3s; }
-        .header-icons i:hover { color: var(--gold); }
-
-        .cart-btn {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--gold);
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .cart-badge {
-            background: var(--red-sale);
-            color: #fff;
-            border-radius: 50%;
-            width: 18px;
-            height: 18px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 0.65rem;
-            font-weight: 800;
-        }
-
-        /* ===== BANNER DE OFERTA ===== */
-        .sale-banner {
-            position: relative;
-            width: 100%;
-            min-height: 350px;
-            padding: 40px 5%;
-            background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1920&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .sale-banner::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.5);
-        }
-
-        .sale-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            background: var(--red-sale);
-            padding: 30px 40px;
-            transform: rotate(-2deg);
-            box-shadow: 10px 10px 30px rgba(0,0,0,0.5);
-            border-radius: 5px;
-            max-width: 800px;
-            width: 100%;
-        }
-        
-        .sale-tag {
-            position: absolute;
-            top: -25px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--red-sale);
-            color: #fff;
-            font-size: 2.5rem;
-            font-weight: 800;
-            padding: 10px 40px;
-            border-radius: 5px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
-            letter-spacing: 2px;
-        }
-
-        .sale-content h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; margin-top: 10px; }
-        .sale-content p { font-size: 1rem; font-weight: 600; margin-bottom: 20px; }
-
-        .sale-features {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .feature-box {
-            background: rgba(0,0,0,0.6);
-            padding: 10px 20px;
-            border-radius: 5px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-        .feature-box i { font-size: 1.2rem; }
-
-        /* ===== SECCIÓN DE VIDEO ===== */
-        .video-section {
-            background-color: var(--bg-dark);
-            padding: 50px 5%;
-            text-align: center;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .video-container {
-            max-width: 800px;
-            margin: 0 auto;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 2px solid var(--gold);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            position: relative;
-            background: #000;
-            aspect-ratio: 16 / 9;
-        }
-
-        .video-container video {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: cover;
-        }
-
-        /* ===== SECCIÓN CATEGORÍAS ===== */
-        .categories-section {
-            background-color: var(--bg-dark);
-            padding: 30px 5% 10px;
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            color: var(--gold);
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            text-align: center;
-        }
-
-        .categories-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 30px;
-            margin-bottom: 20px;
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .category-card {
-            background: transparent;
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 8px;
-            padding: 20px 10px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        .category-card:hover {
-            border-color: var(--gold);
-            background: rgba(205, 162, 82, 0.05);
-        }
-
-        .category-card i {
-            font-size: 1.8rem;
-            color: var(--gold);
-            margin-bottom: 10px;
-        }
-        .category-card span {
-            display: block;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* ===== SECCIÓN PRODUCTOS ===== */
-        .products-section {
-            background-color: var(--bg-dark);
-            padding: 20px 5% 50px;
-        }
-
-        .products-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .products-header .section-title { margin-bottom: 0; }
-        
-        .view-all {
-            color: var(--gold);
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-        .view-all:hover { color: #fff; }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .product-card {
-            background: var(--bg-card);
-            border-radius: 8px;
-            overflow: hidden;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-image {
-            width: 100%;
-            height: 320px;
-            position: relative;
-            overflow: hidden;
-            cursor: zoom-in;
-            background-color: #fff;
-        }
-        .product-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            padding: 10px;
-            transition: transform 0.5s;
-        }
-        .product-card:hover .product-image img { transform: scale(1.08); }
-
-        .sale-badge {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: var(--red-sale);
-            color: #fff;
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 5px 10px;
-            border-radius: 3px;
-            text-transform: uppercase;
-            z-index: 2;
-        }
-
-        .product-info {
-            padding: 15px;
-            text-align: center;
-            background: var(--bg-card-info);
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .product-title {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: #fff;
-        }
-
-        .product-price {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: var(--gold);
-            margin-bottom: 15px;
-        }
-        .product-price del {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 400;
-            margin-left: 5px;
-        }
-
-        .btn-add {
-            background: var(--gold);
-            color: var(--bg-dark);
-            border: none;
-            width: 100%;
-            padding: 10px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-        .btn-add:hover { background: var(--gold-hover); }
-
-        /* ===== BANNER WHATSAPP ===== */
-        .whatsapp-banner {
-            background: linear-gradient(90deg, #7b5a27 0%, #cda252 100%);
-            padding: 20px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .wa-text h3 { font-size: 1.3rem; font-weight: 800; color: var(--bg-dark); }
-        .wa-text p { font-size: 1rem; font-weight: 600; color: var(--bg-dark); }
-
-        .wa-button {
-            background: #25d366;
-            color: #fff;
-            padding: 12px 25px;
-            border-radius: 50px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1rem;
-            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
-            transition: transform 0.3s;
-        }
-        .wa-button:hover { transform: scale(1.05); }
-
-        /* ===== FOOTER ===== */
-        .footer {
-            background: var(--bg-darker);
-            padding: 40px 5% 20px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 30px;
-            border-top: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .footer-col h4 { color: var(--gold); font-size: 0.9rem; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
-        .footer-col p, .footer-col a { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 8px; display: block; }
-        .footer-col a:hover { color: var(--gold); }
-
-        .footer-logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.5rem; margin-bottom: 10px; }
-
-        .social-icons { display: flex; gap: 15px; margin-top: 10px; }
-        .social-icons i {
-            background: rgba(255,255,255,0.1);
-            padding: 8px;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .social-icons i:hover { background: var(--gold); color: var(--bg-dark); }
-
-        .footer-bottom {
-            grid-column: 1 / -1;
-            text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            color: var(--text-muted);
-            font-size: 0.75rem;
-        }
-
-        /* ===== CARRITO LATERAL ===== */
-        .cart-overlay {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.7);
-            backdrop-filter: blur(3px); z-index: 1999; opacity: 0; visibility: hidden; transition: all 0.3s;
-        }
-        .cart-overlay.active { opacity: 1; visibility: visible; }
-
-        .cart-drawer {
-            position: fixed; top: 0; right: -100%;
-            width: 100%; max-width: 400px; height: 100vh;
-            background: var(--bg-card-info); z-index: 2000; box-shadow: -10px 0 30px rgba(0,0,0,0.5);
-            display: flex; flex-direction: column; transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1);
-        }
-        .cart-drawer.active { right: 0; }
-
-        .cart-header {
-            padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1);
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        .cart-header h2 { font-size: 1.3rem; color: var(--gold); font-family: 'Playfair Display', serif; }
-        .close-cart {
-            background: rgba(255,255,255,0.1); border: none; width: 35px; height: 35px; border-radius: 50%;
-            color: #fff; font-size: 1.2rem; cursor: pointer; transition: 0.3s;
-            display: flex; justify-content: center; align-items: center;
-        }
-        .close-cart:hover { background: var(--red-sale); }
-
-        .cart-items {
-            flex-grow: 1; overflow-y: auto; padding: 1.5rem;
-            display: flex; flex-direction: column; gap: 1rem;
-        }
-
-        .cart-item {
-            display: flex; gap: 1rem; align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem;
-        }
-        .cart-item img { width: 70px; height: 70px; object-fit: contain; background: #fff; border-radius: 8px; }
-        .cart-item-info { flex-grow: 1; }
-        .cart-item-info h4 { font-size: 0.95rem; color: #fff; margin-bottom: 0.2rem; }
-        .cart-item-price { color: var(--gold); font-weight: 700; font-size: 1rem; }
-
-        .cart-controls { display: flex; align-items: center; gap: 10px; margin-top: 5px; }
-        .cart-controls button {
-            width: 25px; height: 25px; border-radius: 4px; border: none;
-            background: rgba(255,255,255,0.2); cursor: pointer; color: #fff;
-            display: flex; justify-content: center; align-items: center; font-weight: bold;
-        }
-        .cart-controls button:hover { background: rgba(255,255,255,0.3); }
-        .cart-controls span { font-size: 0.9rem; font-weight: 600; color: #fff; }
-
-        .btn-remove {
-            background: none; border: none; color: var(--red-sale); cursor: pointer; font-size: 1.1rem; padding: 5px;
-        }
-
-        .cart-footer { padding: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); background: var(--bg-card); }
-        .cart-total {
-            display: flex; justify-content: space-between; font-size: 1.3rem;
-            font-weight: 700; color: var(--gold); margin-bottom: 1rem;
-        }
-        .btn-checkout {
-            width: 100%; background: #25d366; color: #fff; border: none; padding: 1rem;
-            border-radius: 8px; font-size: 1.1rem; font-weight: 700; cursor: pointer;
-            display: flex; justify-content: center; align-items: center; gap: 10px;
-        }
-        .btn-checkout:hover { background: #1fa851; }
-
-        /* ===== MODAL ZOOM ===== */
-        .zoom-modal {
-            display: none; position: fixed; z-index: 3000; inset: 0; background: rgba(0,0,0,0.9);
-            align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s;
-            padding: 20px;
-        }
-        .zoom-modal.show { display: flex; opacity: 1; }
-        .zoom-modal img {
-            max-width: 100%; max-height: 90vh; object-fit: contain; border-radius: 8px;
-            transform: scale(0.9); transition: transform 0.3s;
-        }
-        .zoom-modal.show img { transform: scale(1); }
-        .close-modal {
-            position: absolute; top: 20px; right: 30px; color: #fff; font-size: 2.5rem; cursor: pointer;
-        }
-
-        /* WhatsApp Flotante */
-        .float-wa {
-            position: fixed; bottom: 20px; right: 20px; background: #25d366; color: white;
-            border-radius: 50px; padding: 10px 20px; font-weight: 700;
-            display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            z-index: 1000; transition: transform 0.3s;
-        }
-        .float-wa:hover { transform: scale(1.05); }
-
-        /* ===== DISEÑO ADAPTABLE ===== */
-        @media (max-width: 992px) {
-            .main-nav { display: none; }
-            .main-header { justify-content: space-between; }
-            .sale-content h2 { font-size: 1.5rem; }
-        }
-
-        @media (max-width: 768px) {
-            .sale-banner { min-height: 400px; }
-            .sale-content { transform: rotate(0deg); padding: 30px 20px; margin-top: 20px;}
-            .sale-tag { font-size: 2rem; padding: 8px 20px; }
-            .sale-content h2 { font-size: 1.2rem; }
-            .sale-content p { font-size: 0.9rem; }
-            
-            .feature-box { font-size: 0.7rem; padding: 8px 12px; }
-            
-            .products-header { justify-content: center; text-align: center; }
-            
-            .whatsapp-banner { flex-direction: column; text-align: center; }
-            .wa-text h3 { font-size: 1.1rem; }
-            
-            .footer { grid-template-columns: 1fr; text-align: center; }
-            .social-icons { justify-content: center; }
-            
-            .cart-drawer { max-width: 100%; }
-            .float-wa span { display: none; }
-            .float-wa { border-radius: 50%; padding: 15px; }
-            .float-wa i { font-size: 1.5rem; margin: 0; }
-        }
-    </style>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="top-bar">
-        <span>zulegiofashion.com.ar</span>
-    </div>
+    <header class="header">
+        <a href="#inicio" class="logo">
+            <h1>ZULEGIO</h1>
+            <span>FASHION</span>
+        </a>
 
-    <!-- HEADER -->
-    <header class="main-header">
-        <div class="logo-container">
-            <div class="logo-text">
-                ZULEGIO
-                <span class="logo-sub">FASHION</span>
-            </div>
-        </div>
-
-        <nav class="main-nav">
-            <a href="#">Inicio</a>
-            <a href="#">Tienda</a>
-            <a href="#">Categorías</a>
-            <a href="#">Cómo Comprar</a>
-            <a href="#">Contacto</a>
-            <a href="#">Nosotros</a>
+        <nav class="nav-links" id="nav-links">
+            <a href="#inicio" onclick="cerrarMenu()">Inicio</a>
+            <a href="#seccion-productos" onclick="filtrarCategoria('todos'); cerrarMenu()">Tienda</a>
+            <a href="#categorias" onclick="cerrarMenu()">Categorías</a>
+            <a href="#contacto" onclick="cerrarMenu()">Contacto</a>
         </nav>
 
         <div class="header-icons">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <i class="fa-regular fa-user"></i>
-            <div class="cart-btn" onclick="toggleCart()">
-                <i class="fa-solid fa-cart-shopping"></i>
+            <button class="cart-trigger-btn" onclick="toggleCarrito()" aria-label="Abrir carrito">
+                <!-- Ícono SVG de carrito nítido que nunca falla -->
+                <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
                 <span class="cart-badge" id="cart-count">0</span>
-            </div>
+            </button>
+            <button class="icon-btn menu-btn" onclick="toggleMenu()" aria-label="Menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
         </div>
     </header>
 
-    <!-- BANNER -->
-    <section class="sale-banner">
-        <div class="sale-content">
-            <div class="sale-tag">OFERTA</div>
-            <h2>SALE -30% OFF en Jeans - Solo esta semana</h2>
-            <p>Indumentaria masculina • Belgrano 40, Laborde Córdoba • Aprovecha ahora</p>
-            
-            <div class="sale-features">
-                <div class="feature-box">
-                    <i class="fa-solid fa-truck"></i>
-                    <span>ENVÍOS A<br>TODO EL PAÍS</span>
-                </div>
-                <div class="feature-box">
-                    <i class="fa-regular fa-credit-card"></i>
-                    <span>HASTA 6 CUOTAS<br>SIN INTERÉS</span>
-                </div>
-                <div class="feature-box">
-                    <i class="fa-regular fa-clock"></i>
-                    <span>HORARIOS<br>09:00-12:30 | 16:30-21:00</span>
-                </div>
+    <section id="inicio" class="hero">
+        <video autoplay loop muted playsinline class="hero-video">
+            <source src="istockphoto-1954855689-640_adpp_is.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <span class="hero-tag">COLECCIÓN 2026</span>
+            <h2>Elegancia y Estilo</h2>
+            <p>Indumentaria masculina moderna con envíos y atención personalizada.</p>
+            <a href="#seccion-productos" class="btn-primary">Ver Catálogo</a>
+        </div>
+    </section>
+        <!-- BARRA DE CUOTAS Y BENEFICIOS -->
+    <section class="benefits-bar">
+        <div class="benefit-item">
+            <i class="fa-regular fa-credit-card"></i>
+            <div>
+                <strong>3 Cuotas Sin Interés</strong>
+                <span>Con todas las tarjetas bancarias</span>
+            </div>
+        </div>
+        <div class="benefit-item">
+            <i class="fa-solid fa-money-bill-transfer"></i>
+            <div>
+                <strong>15% OFF Transferencia</strong>
+                <span>O abonando en efectivo en el local</span>
+            </div>
+        </div>
+        <div class="benefit-item">
+            <i class="fa-solid fa-store"></i>
+            <div>
+                <strong>Retiro Gratis en Local</strong>
+                <span>Belgrano 40, Laborde - Envíos a zona</span>
             </div>
         </div>
     </section>
 
-    <!-- VIDEO -->
-    <section class="video-section">
-        <h2 class="section-title">Conocé nuestra tienda</h2>
-        <div class="video-container">
-            <!-- Este es un video de prueba de Pexels, de libre uso -->
-            <video controls autoplay muted loop playsinline>
-                <source src="istockphoto-1954855689-640_adpp_is.mp4" type="video/mp4">
-            </video>
-        </div>
-    </section>
 
-    <!-- CATEGORÍAS -->
-    <section class="categories-section">
+    <section id="categorias" class="categories-section">
         <h2 class="section-title">Categorías</h2>
         <div class="categories-grid">
-            <div class="category-card">
-                <i class="fa-solid fa-jeans"></i>
-                <span>Jeans</span>
-            </div>
-            <div class="category-card">
-                <i class="fa-solid fa-shirt"></i>
-                <span>Remeras</span>
-            </div>
-            <div class="category-card">
-                <i class="fa-solid fa-vest"></i>
-                <span>Camisas</span>
-            </div>
-            <div class="category-card">
-                <i class="fa-solid fa-socks"></i>
-                <span>Bermudas</span>
-            </div>
+            <button class="category-card active" onclick="filtrarCategoria('todos', this)">Todos</button>
+            <button class="category-card" onclick="filtrarCategoria('jeans', this)">Jeans</button>
+            <button class="category-card" onclick="filtrarCategoria('remeras', this)">Remeras</button>
+            <button class="category-card" onclick="filtrarCategoria('camisas', this)">Camisas</button>
+            <button class="category-card" onclick="filtrarCategoria('bermudas', this)">Bermudas</button>
         </div>
     </section>
 
-    <!-- PRODUCTOS -->
-    <section class="products-section">
-        <div class="products-header">
-            <h2 class="section-title">Productos Destacados</h2>
-            <a href="#" class="view-all">Ver todo <i class="fa-solid fa-arrow-right"></i></a>
+    <section id="seccion-productos" class="products-section">
+        <div class="section-header">
+            <h2 id="titulo-categoria">Productos Destacados</h2>
+            <button class="ver-todo-btn" onclick="filtrarCategoria('todos')">Ver todo <i class="fa-solid fa-arrow-right"></i></button>
         </div>
 
-        <div class="products-grid">
-            
-            <!-- Producto 1 -->
-            <div class="product-card">
-                <div class="product-image" onclick="openZoom('https://images.unsplash.com/photo-1542272604-787c3835535d?q=80&w=600&auto=format&fit=crop')">
-                    <span class="sale-badge">OFERTA -30%</span>
-                    <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?q=80&w=600&auto=format&fit=crop" alt="Jean Roto">
-                </div>
-                <div class="product-info">
-                    <h3 class="product-title">Jean Roto Denim Clásico</h3>
-                    <div class="product-price">$24.999 <del>$35.700</del></div>
-                    <button class="btn-add" onclick="addToCart('Jean Roto Denim Clásico', 24999, 'https://images.unsplash.com/photo-1542272604-787c3835535d?q=80&w=600&auto=format&fit=crop')">Agregar al carrito</button>
-                </div>
-            </div>
-
-            <!-- Producto 2 -->
-            <div class="product-card">
-                <div class="product-image" onclick="openZoom('https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600&auto=format&fit=crop')">
-                    <span class="sale-badge">OFERTA -30%</span>
-                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600&auto=format&fit=crop" alt="Remera Básica">
-                </div>
-                <div class="product-info">
-                    <h3 class="product-title">Remera Básica Bordo</h3>
-                    <div class="product-price">$9.999 <del>$35.900</del></div>
-                    <button class="btn-add" onclick="addToCart('Remera Básica Bordo', 9999, 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600&auto=format&fit=crop')">Agregar al carrito</button>
-                </div>
-            </div>
-
-            <!-- Producto 3 -->
-            <div class="product-card">
-                <div class="product-image" onclick="openZoom('https://images.unsplash.com/photo-1591195853828-11db59a44f6b?q=80&w=600&auto=format&fit=crop')">
-                    <span class="sale-badge">OFERTA -30%</span>
-                    <img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?q=80&w=600&auto=format&fit=crop" alt="Bermuda Denim">
-                </div>
-                <div class="product-info">
-                    <h3 class="product-title">Bermuda Denim Slim</h3>
-                    <div class="product-price">$18.499 <del>$26.400</del></div>
-                    <button class="btn-add" onclick="addToCart('Bermuda Denim Slim', 18499, 'https://images.unsplash.com/photo-1591195853828-11db59a44f6b?q=80&w=600&auto=format&fit=crop')">Agregar al carrito</button>
-                </div>
-            </div>
-
-            <!-- Producto 4 -->
-            <div class="product-card">
-                <div class="product-image" onclick="openZoom('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=600&auto=format&fit=crop')">
-                    <span class="sale-badge">NUEVO</span>
-                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=600&auto=format&fit=crop" alt="Polo Pique">
-                </div>
-                <div class="product-info">
-                    <h3 class="product-title">Polo Pique Clásico</h3>
-                    <div class="product-price">$14.999</div>
-                    <button class="btn-add" onclick="addToCart('Polo Pique Clásico', 14999, 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=600&auto=format&fit=crop')">Agregar al carrito</button>
-                </div>
-            </div>
-
-            <!-- Producto 5 -->
-            <div class="product-card">
-                <div class="product-image" onclick="openZoom('https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=600&auto=format&fit=crop')">
-                    <span class="sale-badge">OFERTA -30%</span>
-                    <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=600&auto=format&fit=crop" alt="Remera Essential">
-                </div>
-                <div class="product-info">
-                    <h3 class="product-title">Remera Essential Blanca</h3>
-                    <div class="product-price">$8.499 <del>$38.999</del></div>
-                    <button class="btn-add" onclick="addToCart('Remera Essential Blanca', 8499, 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=600&auto=format&fit=crop')">Agregar al carrito</button>
-                </div>
-            </div>
-
-            <!-- Producto 6 -->
-            <div class="product-card">
-                <div class="product-image" onclick="openZoom('https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=600&auto=format&fit=crop')">
-                    <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=600&auto=format&fit=crop" alt="Jean Slim Negro">
-                </div>
-                <div class="product-info">
-                    <h3 class="product-title">Jean Slim Negro</h3>
-                    <div class="product-price">$27.999</div>
-                    <button class="btn-add" onclick="addToCart('Jean Slim Negro', 27999, 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=600&auto=format&fit=crop')">Agregar al carrito</button>
-                </div>
-            </div>
-
-        </div>
+        <div class="products-grid" id="products-grid"></div>
     </section>
 
-    <!-- BANNER WHATSAPP -->
     <section class="whatsapp-banner">
-        <div class="wa-text">
-            <h3>¿NECESITÁS ASESORAMIENTO?</h3>
-            <p>ESCRIBINOS POR WHATSAPP</p>
-        </div>
-        <a href="https://wa.me/5493530000000" class="wa-button" target="_blank">
-            <i class="fa-brands fa-whatsapp" style="font-size: 1.5rem;"></i>
-            <div>
-                <span style="font-size: 0.7rem; display: block; font-weight: 400;">HABLAR POR WHATSAPP</span>
-                +54 9 353 000-0000
-            </div>
+        <h3>¿NECESITÁS ASESORAMIENTO?</h3>
+        <p>Consultanos por talles, stock o medios de pago directo por WhatsApp</p>
+        <a href="https://wa.me" id="whatsapp-banner-link" target="_blank" class="whatsapp-cta">
+            <i class="fa-brands fa-whatsapp"></i> HABLAR POR WHATSAPP
         </a>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="footer-col">
-            <div class="footer-logo">ZULEGIO FASHION</div>
-            <p>Indumentaria masculina</p>
-            <p>Belgrano 40, Laborde - Córdoba</p>
-            <div class="social-icons">
-                <i class="fa-brands fa-instagram"></i>
-                <i class="fa-brands fa-facebook-f"></i>
-                <i class="fa-brands fa-tiktok"></i>
+    <footer id="contacto" class="footer">
+        <div class="footer-grid">
+            <div>
+                <h4>ZULEGIO FASHION</h4>
+                <p>Indumentaria masculina</p>
+                <p>Belgrano 40, Laborde - Córdoba</p>
+            </div>
+            <div>
+                <h4>Información</h4>
+                <ul>
+                    <li>Cómo Comprar</li>
+                    <li>Preguntas Frecuentes</li>
+                    <li>Cambios y Devoluciones</li>
+                    <li>Medios de Pago</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contacto</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Belgrano 40, Laborde</p>
+                <p><i class="fa-regular fa-clock"></i> Lun a Sáb: 09:00-12:30 | 16:30-21:00</p>
+                <p><i class="fa-solid fa-phone"></i> +54 9 353 000-0000</p>
+            </div>
+            <div>
+                <h4>Seguinos</h4>
+                <p><i class="fa-brands fa-instagram"></i> @zulegio_fashion</p>
+                <p><i class="fa-brands fa-whatsapp"></i> WhatsApp Directo</p>
             </div>
         </div>
-
-        <div class="footer-col">
-            <h4>Información</h4>
-            <a href="#">Cómo Comprar</a>
-            <a href="#">Preguntas Frecuentes</a>
-            <a href="#">Cambios y Devoluciones</a>
-            <a href="#">Medios de Pago</a>
-        </div>
-
-        <div class="footer-col">
-            <h4>Contacto</h4>
-            <p><i class="fa-solid fa-location-dot"></i> Belgrano 40, Laborde</p>
-            <p><i class="fa-regular fa-clock"></i> Lun a Sáb: 09:00-12:30 | 16:30-21:00</p>
-            <p><i class="fa-solid fa-phone"></i> +54 9 353 000-0000</p>
-        </div>
-
-        <div class="footer-col">
-            <h4>Seguinos</h4>
-            <a href="#"><i class="fa-brands fa-instagram"></i> @zulegio_fashion</a>
-            <a href="#"><i class="fa-brands fa-whatsapp"></i> +54 9 353 000-0000</a>
-        </div>
-
         <div class="footer-bottom">
-            <p>© 2024 ZULEGIO FASHION - Todos los derechos reservados | Política de Privacidad | Términos y Condiciones</p>
+            <p>© 2026 ZULEGIO FASHION - Todos los derechos reservados | <a href="admin.html">Panel Dueño</a></p>
         </div>
     </footer>
 
-    <!-- WhatsApp Flotante -->
-    <a href="https://wa.me/5493530000000" class="float-wa" target="_blank">
-        <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i> <span>WhatsApp</span>
-    </a>
-
-    <!-- ===== CARRITO LATERAL ===== -->
-    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
-    <div class="cart-drawer" id="cartDrawer">
+    <!-- CARRITO LATERAL PROFESIONAL -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCarrito()"></div>
+    <aside class="cart-sidebar" id="cart-sidebar">
         <div class="cart-header">
-            <h2>Tu Carrito</h2>
-            <button class="close-cart" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="cart-header-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a67c37" stroke-width="2.2">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <h3>Mi Carrito</h3>
+            </div>
+            <button class="close-btn" onclick="toggleCarrito()" aria-label="Cerrar">&times;</button>
         </div>
-        <div class="cart-items" id="cartItems">
-            <p style="text-align: center; color: var(--text-muted); margin-top: 2rem;">Tu carrito está vacío.</p>
-        </div>
+
+        <div class="cart-items" id="cart-items"></div>
+
         <div class="cart-footer">
             <div class="cart-total">
-                <span>Total:</span>
-                <span id="cartTotal">$0</span>
+                <span>Total estimado:</span>
+                <span id="cart-total">$0</span>
             </div>
-            <button class="btn-checkout" onclick="checkout()">
-                <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i> Finalizar Pedido
+            <button class="checkout-btn" onclick="finalizarPedido()">
+                <i class="fa-brands fa-whatsapp"></i> Enviar Pedido por WhatsApp
             </button>
+        </div>
+    </aside>
+
+    <!-- ZOOM DE IMAGEN -->
+    <div class="zoom-modal" id="zoom-modal" onclick="cerrarZoom()">
+        <span class="zoom-close">&times;</span>
+        <img id="zoom-img" src="" alt="Vista ampliada">
+    </div>
+        <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me" id="whatsapp-float-btn" class="whatsapp-float" target="_blank" aria-label="Consultar por WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+    </a>
+
+
+    <!-- MODAL TABLA DE TALLES -->
+    <div class="size-guide-modal" id="size-guide-modal" onclick="cerrarTablaTalles(event)">
+        <div class="size-guide-box" onclick="event.stopPropagation()">
+            <div class="size-guide-header">
+                <h3><i class="fa-solid fa-ruler-horizontal"></i> Guía de Talles (cm)</h3>
+                <button class="close-btn" onclick="cerrarTablaTalles()">&times;</button>
+            </div>
+            <p class="size-guide-note">Medidas tomadas con la prenda apoyada sobre una superficie plana.</p>
+
+            <h4>Remeras y Camisas</h4>
+            <table class="size-table">
+                <thead>
+                    <tr>
+                        <th>Talle</th>
+                        <th>Ancho (Pecho)</th>
+                        <th>Largo Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>S</strong></td><td>50 cm</td><td>68 cm</td></tr>
+                    <tr><td><strong>M</strong></td><td>52 cm</td><td>70 cm</td></tr>
+                    <tr><td><strong>L</strong></td><td>55 cm</td><td>73 cm</td></tr>
+                    <tr><td><strong>XL</strong></td><td>58 cm</td><td>75 cm</td></tr>
+                </tbody>
+            </table>
+
+            <h4 style="margin-top: 18px;">Jeans y Bermudas</h4>
+            <table class="size-table">
+                <thead>
+                    <tr>
+                        <th>Talle</th>
+                        <th>Cintura</th>
+                        <th>Largo Jean / Bermuda</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>38</strong></td><td>39 cm</td><td>101 cm / 50 cm</td></tr>
+                    <tr><td><strong>40</strong></td><td>41 cm</td><td>102 cm / 51 cm</td></tr>
+                    <tr><td><strong>42</strong></td><td>43 cm</td><td>103 cm / 52 cm</td></tr>
+                    <tr><td><strong>44</strong></td><td>45 cm</td><td>104 cm / 53 cm</td></tr>
+                    <tr><td><strong>46</strong></td><td>47 cm</td><td>105 cm / 54 cm</td></tr>
+                </tbody>
+            </table>
         </div>
     </div>
 
-    <!-- ===== MODAL ZOOM ===== -->
-    <div id="zoomModal" class="zoom-modal" onclick="closeZoom()">
-        <span class="close-modal">&times;</span>
-        <img id="zoomImage" src="" alt="Vista ampliada">
-    </div>
 
-    <script>
-        // ===== LÓGICA DE ZOOM =====
-        const zoomModal = document.getElementById('zoomModal');
-        const zoomImg = document.getElementById('zoomImage');
-
-        function openZoom(src) {
-            zoomModal.classList.add('show');
-            zoomImg.src = src;
-            document.body.style.overflow = 'hidden';
-        }
-        function closeZoom() {
-            zoomModal.classList.remove('show');
-            document.body.style.overflow = 'auto';
-        }
-
-        // ===== LÓGICA DEL CARRITO =====
-        let cart = [];
-
-        function toggleCart() {
-            document.getElementById('cartDrawer').classList.toggle('active');
-            document.getElementById('cartOverlay').classList.toggle('active');
-        }
-
-        function addToCart(name, price, img) {
-            const existingItem = cart.find(item => item.name === name);
-            if (existingItem) {
-                existingItem.qty++;
-            } else {
-                cart.push({ name, price, img, qty: 1 });
-            }
-            updateCartUI();
-            if(!document.getElementById('cartDrawer').classList.contains('active')) {
-                toggleCart();
-            }
-        }
-
-        function updateCartUI() {
-            const cartItemsContainer = document.getElementById('cartItems');
-            const cartCount = document.getElementById('cart-count');
-            const cartTotal = document.getElementById('cartTotal');
-            
-            cartItemsContainer.innerHTML = '';
-            let total = 0;
-            let count = 0;
-
-            if (cart.length === 0) {
-                cartItemsContainer.innerHTML = '<p style="text-align: center; color: var(--text-muted); margin-top: 2rem;">Tu carrito está vacío.</p>';
-            } else {
-                cart.forEach((item, index) => {
-                    total += item.price * item.qty;
-                    count += item.qty;
-                    const formattedPrice = item.price.toLocaleString('es-AR');
-
-                    const itemHTML = `
-                        <div class="cart-item">
-                            <img src="${item.img}" alt="${item.name}">
-                            <div class="cart-item-info">
-                                <h4>${item.name}</h4>
-                                <div class="cart-item-price">$${formattedPrice}</div>
-                                <div class="cart-controls">
-                                    <button onclick="changeQty(${index}, -1)">-</button>
-                                    <span>${item.qty}</span>
-                                    <button onclick="changeQty(${index}, 1)">+</button>
-                                </div>
-                            </div>
-                            <button class="btn-remove" onclick="removeItem(${index})"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                    `;
-                    cartItemsContainer.innerHTML += itemHTML;
-                });
-            }
-
-            cartCount.textContent = count;
-            cartTotal.textContent = '$' + total.toLocaleString('es-AR');
-        }
-
-        function changeQty(index, change) {
-            cart[index].qty += change;
-            if (cart[index].qty <= 0) {
-                cart.splice(index, 1);
-            }
-            updateCartUI();
-        }
-
-        function removeItem(index) {
-            cart.splice(index, 1);
-            updateCartUI();
-        }
-
-        function checkout() {
-            if (cart.length === 0) {
-                alert("Tu carrito está vacío. Agrega productos primero.");
-                return;
-            }
-            
-            let message = "Hola Zulegio Fashion, quiero hacer el siguiente pedido:\n\n";
-            let total = 0;
-            
-            cart.forEach(item => {
-                message += `- ${item.qty}x ${item.name} ($${item.price.toLocaleString('es-AR')})\n`;
-                total += item.price * item.qty;
-            });
-            
-            message += `\n*Total: $${total.toLocaleString('es-AR')}*`;
-            
-            const phone = "5493530000000"; 
-            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank');
-        }
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>

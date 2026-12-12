@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Dueño | Zulegio Fashion</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="login-screen" id="login-screen">
+        <div class="login-box">
+            <h2>ZULEGIO ADMIN</h2>
+            <p>Panel de gestión de indumentaria</p>
+            <input type="password" id="admin-pass" placeholder="Clave de acceso (1234)">
+            <button class="btn btn-primary" onclick="verificarClave()">Ingresar al Panel</button>
+        </div>
+    </div>
+
+    <header class="admin-header">
+        <div class="brand-admin">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c59b4b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"></path>
+            </svg>
+            <h1>PANEL ZULEGIO</h1>
+        </div>
+        <a href="index.html" class="btn-store">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            Ver Tienda
+        </a>
+    </header>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3 id="stat-total">0</h3>
+                <p>Prendas Totales</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="stat-promos">0</h3>
+                <p>En Oferta / Promo</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="stat-nostock">0</h3>
+                <p>Sin Stock</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header-flex">
+                <h2>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    WhatsApp de Pedidos (Conectado a la Tienda)
+                </h2>
+            </div>
+            <div class="whatsapp-row">
+                <input type="text" id="config-whatsapp" placeholder="Ej: 5493534000000">
+                <button class="btn btn-whatsapp" onclick="guardarWhatsapp()">Guardar</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header-flex">
+                <h2 id="form-title">Agregar Nueva Prenda</h2>
+            </div>
+            <form id="product-form" onsubmit="guardarProducto(event)">
+                <input type="hidden" id="edit-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nombre de la prenda *</label>
+                        <input type="text" id="prod-nombre" placeholder="Ej: Jean Mom Celeste" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Categoría *</label>
+                        <select id="prod-categoria" required>
+                            <option value="jeans">Jeans</option>
+                            <option value="remeras">Remeras</option>
+                            <option value="camisas">Camisas</option>
+                            <option value="bermudas">Bermudas</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Precio Actual ($) *</label>
+                        <input type="number" id="prod-precio" placeholder="Ej: 24999" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Precio Anterior ($) (Opcional, tachado)</label>
+                        <input type="number" id="prod-precio-viejo" placeholder="Ej: 35000">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Etiqueta de Descuento / Promoción</label>
+                        <select id="prod-promo">
+                            <option value="">Sin etiqueta</option>
+                            <option value="10% OFF">10% OFF</option>
+                            <option value="20% OFF">20% OFF</option>
+                            <option value="30% OFF">30% OFF</option>
+                            <option value="2x1 PROMO">2x1 PROMO</option>
+                            <option value="NUEVO">NUEVO</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estado de Stock</label>
+                        <select id="prod-stock">
+                            <option value="disponible">Disponible (Verde)</option>
+                            <option value="agotado">Sin Stock (Rojo)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Foto de la Prenda (Subir archivo o pegar enlace) *</label>
+                        <input type="file" id="prod-file" accept="image/*" onchange="procesarImagen(event)">
+                        <input type="text" id="prod-img" placeholder="Se llena automático al subir foto (o pegá enlace)" style="margin-top: 8px;" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="btn-submit">Guardar Prenda en Tienda</button>
+                <button type="button" class="btn btn-cancel" id="btn-cancel" onclick="cancelarEdicion()">Cancelar Edición</button>
+            </form>
+        </div>
+       <!-- BOTÓN COMPACTO EN EL PANEL -->
+<div class="card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+    <div>
+        <h2 style="margin-bottom: 4px;">Guía de Talles (cm)</h2>
+        <p style="font-size: 0.78rem; color: var(--text-muted);">Configurá las medidas reales de remeras y pantalones.</p>
+    </div>
+    <button type="button" class="btn" style="background: var(--surface-light); color: var(--gold); border: 1px solid rgba(197, 155, 75, 0.4);" onclick="abrirModalGuia()">
+        Editar Medidas
+    </button>
+</div>
+
+<!-- MODAL FLOTANTE EN EL CENTRO DE LA PANTALLA -->
+<div class="modal-overlay" id="modal-guia-talles" onclick="cerrarModalGuia()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+        <div class="card-header-flex">
+            <h2>Editar Guía de Talles (cm)</h2>
+            <button type="button" class="close-modal-btn" onclick="cerrarModalGuia()">&times;</button>
+        </div>
+        <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px;">
+            Ajustá las medidas reales de tus prendas (se actualizan solas en la tienda).
+        </p>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Remeras S (Ancho x Largo)</label>
+                <input type="text" id="talle-s" value="50 cm x 68 cm">
+            </div>
+            <div class="form-group">
+                <label>Remeras M (Ancho x Largo)</label>
+                <input type="text" id="talle-m" value="52 cm x 70 cm">
+            </div>
+            <div class="form-group">
+                <label>Remeras L (Ancho x Largo)</label>
+                <input type="text" id="talle-l" value="55 cm x 73 cm">
+            </div>
+            <div class="form-group">
+                <label>Remeras XL (Ancho x Largo)</label>
+                <input type="text" id="talle-xl" value="58 cm x 75 cm">
+            </div>
+            <div class="form-group">
+                <label>Pantalón 38 (Cintura x Largo)</label>
+                <input type="text" id="talle-38" value="39 cm x 101 cm">
+            </div>
+            <div class="form-group">
+                <label>Pantalón 40 (Cintura x Largo)</label>
+                <input type="text" id="talle-40" value="41 cm x 102 cm">
+            </div>
+            <div class="form-group">
+                <label>Pantalón 42 (Cintura x Largo)</label>
+                <input type="text" id="talle-42" value="43 cm x 103 cm">
+            </div>
+            <div class="form-group">
+                <label>Pantalón 44 (Cintura x Largo)</label>
+                <input type="text" id="talle-44" value="45 cm x 104 cm">
+            </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="guardarGuiaTalles()">Guardar Medidas</button>
+    </div>
+</div>
+
+
+
+        <div class="card">
+            <div class="card-header-flex">
+                <h2>Inventario de la Tienda</h2>
+                <input type="text" id="search-inventory" class="search-inventory" placeholder="Buscar prenda..." oninput="renderizarLista()">
+            </div>
+            <div class="inventory-scroll" id="admin-products-list"></div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
